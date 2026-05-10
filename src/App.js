@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
 
 function App() {
+
+  const [color, setColor] = useState("lightblue");
+
+  function changeColor() {
+    setColor(color === "lightblue" ? "lightpink" : "lightgreen");
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="card" style={{ backgroundColor: color }}>
+
+      <img
+        src="https://randomuser.me/api/portraits/men/1.jpg"
+        alt="profile"
+      />
+
+      <h2>John Doe</h2>
+
+      <p>Web Developer</p>
+
+      <button onClick={changeColor}>
+        Change Color
+      </button>
+
     </div>
   );
 }
